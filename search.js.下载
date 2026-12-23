@@ -1,0 +1,13 @@
+(function () {
+    var form = document.querySelector('.quick-search');
+    if (!form) return;
+    var input = form.querySelector('input');
+    var sug = form.querySelector('.search-drop');
+    if (!input || !sug) return;
+    input.addEventListener('focus', function () { sug.classList.add('open'); });
+    input.addEventListener('blur', function () {
+      setTimeout(function () { sug.classList.remove('open'); }, 150);
+    });
+    /* 淇濇寔杈撳叆妗嗚仛鐒︼紝閬垮厤鐐瑰嚮鎺ㄨ崘椤规椂涓嬫媺鎻愬墠鏀惰捣 */
+    sug.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  })();
